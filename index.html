@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurafashion Al Estilo Unisex</title>
+    <!-- Google Fonts para tipografía elegante -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS VARIABLES - PALETA DE COLORES Y TIPOGRAFÍA */
+        :root {
+            --primary: #111111;
+            --accent: #D4AF37; /* Dorado elegante */
+            --accent-hover: #AA8417;
+            --text-dark: #1A1A1A;
+            --text-light: #707070;
+            --bg-light: #F9F9F9;
+            --bg-white: #FFFFFF;
+            --font-title: 'Playfair Display', serif;
+            --font-body: 'Plus Jakarta Sans', sans-serif;
+            --shadow: 0 10px 30px rgba(0,0,0,0.05);
+            --transition: all 0.3s ease;
+        }
+
+        /* RESET GENERAL */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* HEADER & NAVEGACIÓN */
+        header {
+            background-color: var(--primary);
+            color: var(--bg-white);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow);
+        }
+
+        .logo-container h1 {
+            font-family: var(--font-title);
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+            color: var(--accent);
+        }
+
+        .logo-container p {
+            font-size: 0.75rem;
+            color: var(--bg-white);
+            opacity: 0.8;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .cart-icon-btn {
+            background: none;
+            border: none;
+            color: var(--bg-white);
+            font-size: 1.5rem;
+            cursor: pointer;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .cart-icon-btn:hover {
+            color: var(--accent);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background-color: var(--accent);
+            color: var(--primary);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 50%;
+            min-width: 18px;
+            text-align: center;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background-color: var(--primary);
+            color: var(--bg-white);
+            padding: 5rem 5% 4rem 5%;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero h2 {
+            font-family: var(--font-title);
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            font-weight: 300;
+        }
+
+        .hero h2 span {
+            color: var(--accent);
+            font-style: italic;
+        }
+
+        .hero p {
+            max-width: 600px;
+            margin: 0 auto 2rem auto;
+            color: #CCCCCC;
+            font-size: 1.1rem;
+        }
+
+        /* SECCIÓN DE PRODUCTOS */
+        .catalog-container {
+            padding: 4rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: var(--font-title);
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 2px;
+            background-color: var(--accent);
+            margin: 10px auto 0 auto;
+        }
+
+        .grid-products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: var(--bg-white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 280px;
+            background-color: #ECECEC;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-img::before {
+            content: 'CLOTHING';
+            font-family: var(--font-title);
+            font-size: 4rem;
+            color: rgba(0,0,0,0.03);
+            position: absolute;
+            font-weight: 900;
+        }
+
+        .product-img span {
+            font-size: 4rem;
+            z-index: 1;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-info h3 {
+            font-size: 1.15rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .product-price {
+            font-size: 1.3rem;
+            color: var(--accent);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .add-to-cart-btn {
+            background-color: var(--primary);
+            color: var(--bg-white);
+            border: none;
+            padding: 0.8rem;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            margin-top: auto;
+        }
+
+        .add-to-cart-btn:hover {
+            background-color: var(--accent);
+            color: var(--primary);
+        }
+
+        /* SHOPPING CART DRAWER (CARRITO LATERAL) */
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 100%;
+            max-width: 400px;
+            height: 100%;
+            background-color: var(--bg-white);
+            box-shadow: -10px 0 30px rgba(0,0,0,0.15);
+            z-index: 1000;
+            transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-drawer.open {
+            right: 0;
+        }
+
+        .cart-header {
+            background-color: var(--primary);
+            color: var(--bg-white);
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-header h3 {
+            font-family: var(--font-title);
+            font-size: 1.3rem;
+        }
+
+        .close-cart-btn {
+            background: none;
+            border: none;
+            color: var(--bg-white);
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .close-cart-btn:hover {
+            color: var(--accent);
+        }
+
+        .cart-body {
+            flex-grow: 1;
+            padding: 1.5rem;
+            overflow-y: auto;
+        }
+
+        .cart-empty-msg {
+            text-align: center;
+            color: var(--text-light);
+            margin-top: 3rem;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 1rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #EEEEEE;
+        }
+
+        .cart-item-info {
+            flex-grow: 1;
+            padding-right: 1rem;
+        }
+
+        .cart-item-title {
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .cart-item-price {
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .qty-btn {
+            background-color: #EFEFEF;
+            border: none;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .qty-btn:hover {
+            background-color: var(--accent);
+            color: var(--primary);
+        }
+
+        .cart-footer {
+            padding: 1.5rem;
+            background-color: var(--bg-light);
+            border-top: 1px solid #EEEEEE;
+        }
+
+        .cart-total-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            background-color: #25D366; /* Verde WhatsApp */
+            color: var(--bg-white);
+            border: none;
+            padding: 1rem;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: var(--transition);
+            text-transform: uppercase;
+        }
+
+        .checkout-btn:hover {
+            background-color: #1ebd57;
+            transform: scale(1.02);
+        }
+
+        /* OVERLAY (COBERTURA DETRÁS DEL CARRITO) */
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 999;
+            display: none;
+        }
+
+        .cart-overlay.open {
+            display: block;
+        }
+
+        /* BOTÓN FLOTANTE ONLINE WHATSAPP */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: #25D366;
+            color: var(--bg-white);
+            border-radius: 50px;
+            padding: 10px 20px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 99;
+            transition: var(--transition);
+        }
+
+        .whatsapp-float:hover {
+            transform: translateY(-5px) scale(1.05);
+            background-color: #1ebd57;
+        }
+
+        .online-badge {
+            width: 10px;
+            height: 10px;
+            background-color: #00FF00;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px #00FF00;
+            animation: pulse 1.5s infinite;
+        }
+
+        /* FOOTER DE CONFIANZA */
+        footer {
+            background-color: var(--primary);
+            color: var(--bg-white);
+            padding: 3rem 5% 2rem 5%;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .footer-address {
+            margin: 1rem 0;
+            color: #AAAAAA;
+            font-size: 0.9rem;
+        }
+
+        .footer-copy {
+            border-top: 1px solid #333333;
+            padding-top: 1.5rem;
+            font-size: 0.8rem;
+            color: #666666;
+        }
+
+        /* ANIMACIÓN PULSACIÓN BADGE */
+        @keyframes pulse {
+            0% { transform: scale(0.9); opacity: 0.7; }
+            50% { transform: scale(1.2); opacity: 1; }
+            100% { transform: scale(0.9); opacity: 0.7; }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero h2 { font-size: 2rem; }
+            .cart-drawer { width: 100%; max-width: 100%; right: -100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- OVERLAY DETRÁS DEL CARRITO -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <!-- BOTÓN DE WHATSAPP FLOTANTE CON BADGE ONLINE -->
+    <a href="https://wa.me/59172164576?text=¡Hola,%20Aurafashion!%20Me%20gustaría%20saber%20más%20sobre%20su%20catálogo%20de%20ropa." 
+       class="whatsapp-float" target="_blank">
+        <span class="online-badge"></span>
+        <span>¡Hola! Estamos Online</span>
+    </a>
+
+    <!-- CABECERA -->
+    <header>
+        <div class="logo-container">
+            <h1>AURAFASHION</h1>
+            <p>Al Estilo Unisex[cite: 1]</p>
+        </div>
+        <button class="cart-icon-btn" id="openCartBtn">
+            🛒
+            <span class="cart-badge" id="cartBadgeCount">0</span>
+        </button>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <h2>Viste <span>sin etiquetas</span></h2>
+        <p>Prendas exclusivas de alta calidad pensadas para todos. Encuentra tu estilo libre, cómodo y sofisticado.</p>
+    </section>
+
+    <!-- CONTENEDOR DE PRODUCTOS -->
+    <main class="catalog-container">
+        <h2 class="section-title">Colección Permanente</h2>
+        
+        <div class="grid-products" id="productsGrid">
+            <!-- Los productos se inyectan dinámicamente mediante JavaScript -->
+        </div>
+    </main>
+
+    <!-- SHOPPING CART DRAWER -->
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3>Bolsa de Compras</h3>
+            <button class="close-cart-btn" id="closeCartBtn">&times;</button>
+        </div>
+        
+        <div class="cart-body" id="cartBody">
+            <!-- Mensaje por defecto cuando el carrito está vacío -->
+            <div class="cart-empty-msg" id="cartEmptyMsg">
+                Tu bolsa de compras está vacía.
+            </div>
+            <div id="cartItemsList"></div>
+        </div>
+
+        <div class="cart-footer">
+            <div class="cart-total-row">
+                <span>Total:</span>
+                <span id="cartTotalSum">0bs</span>
+            </div>
+            <button class="checkout-btn" id="checkoutBtn">
+                💬 Finalizar pedido por WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        <div class="footer-content">
+            <h3>AURAFASHION</h3>
+            <p class="footer-address">📍 C /german Bush B/Miraflores[cite: 1]</p>
+            <p class="footer-copy">&copy; 2026 Aurafashion Atu Estilo Unisex. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- LOGICA SCRIPTING JAVASCRIPT -->
+    <script>
+        // CONFIGURACIÓN DE BASE DE DATOS DE PRODUCTOS Y NEGOCIO
+        const CONFIG = {
+            whatsappNumber: "59172164576", //[cite: 1]
+            businessName: "Aurafashion Atu Estilo Unisex" //[cite: 1]
+        };
+
+        const PRODUCTS = [
+            { id: "A", name: "A- Poleras", price: 80, icon: "👕" }, //[cite: 1]
+            { id: "B", name: "B- Camisas", price: 150, icon: "👔" }, //[cite: 1]
+            { id: "C", name: "C- Pantalones", price: 190, icon: "👖" }, //[cite: 1]
+            { id: "D", name: "D- Sueters", price: 100, icon: "🧥" } //[cite: 1]
+        ];
+
+        // ESTADO DE LA APLICACIÓN (CARRITO)
+        let cart = [];
+
+        // ELEMENTOS DEL DOM
+        const productsGrid = document.getElementById('productsGrid');
+        const cartDrawer = document.getElementById('cartDrawer');
+        const cartOverlay = document.getElementById('cartOverlay');
+        const openCartBtn = document.getElementById('openCartBtn');
+        const closeCartBtn = document.getElementById('closeCartBtn');
+        const cartBody = document.getElementById('cartBody');
+        const cartItemsList = document.getElementById('cartItemsList');
+        const cartEmptyMsg = document.getElementById('cartEmptyMsg');
+        const cartBadgeCount = document.getElementById('cartBadgeCount');
+        const cartTotalSum = document.getElementById('cartTotalSum');
+        const checkoutBtn = document.getElementById('checkoutBtn');
+
+        // INICIALIZACIÓN: RENDERIZAR PRODUCTOS
+        function initCatalog() {
+            productsGrid.innerHTML = "";
+            PRODUCTS.forEach(product => {
+                const card = document.createElement('div');
+                card.className = "product-card";
+                card.innerHTML = `
+                    <div class="product-img">
+                        <span>${product.icon}</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>${product.name}</h3>
+                        <p class="product-price">${product.price}bs</p>
+                        <button class="add-to-cart-btn" onclick="addToCart('${product.id}')">
+                            Agregar al carrito
+                        </button>
+                    </div>
+                `;
+                productsGrid.appendChild(card);
+            });
+        }
+
+        // FUNCIONES DE CONTROL DE CARRITO
+        window.addToCart = function(productId) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+
+            updateCartUI();
+            openCart();
+        };
+
+        function changeQuantity(productId, delta) {
+            const item = cart.find(item => item.id === productId);
+            if (!item) return;
+
+            item.quantity += delta;
+            if (item.quantity <= 0) {
+                cart = cart.filter(item => item.id !== productId);
+            }
+
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            // Actualizar número en el Badge de la cabecera
+            const totalItems = cart.reduce((acc, curr) => acc + curr.quantity, 0);
+            cartBadgeCount.textContent = totalItems;
+
+            // Control de renderizado de elementos en el carrito
+            if (cart.length === 0) {
+                cartEmptyMsg.style.display = "block";
+                cartItemsList.innerHTML = "";
+                cartTotalSum.textContent = "0bs";
+            } else {
+                cartEmptyMsg.style.display = "none";
+                cartItemsList.innerHTML = "";
+
+                let totalSum = 0;
+
+                cart.forEach(item => {
+                    const itemSubtotal = item.price * item.quantity;
+                    totalSum += itemSubtotal;
+
+                    const itemElement = document.createElement('div');
+                    itemElement.className = "cart-item";
+                    itemElement.innerHTML = `
+                        <div class="cart-item-info">
+                            <div class="cart-item-title">${item.name}</div>
+                            <div class="cart-item-price">${item.price}bs x ${item.quantity} = ${itemSubtotal}bs</div>
+                        </div>
+                        <div class="cart-item-controls">
+                            <button class="qty-btn" onclick="changeQuantity('${item.id}', -1)">-</button>
+                            <span>${item.quantity}</s
